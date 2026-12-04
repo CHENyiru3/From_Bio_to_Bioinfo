@@ -1,0 +1,252 @@
+{
+  "01": [
+    "Interactive",
+    "terminal-plate",
+    ""
+  ],
+  "02": [
+    "Worked example",
+    "flow",
+    ""
+  ],
+  "03": [
+    "Folder layout",
+    "split-plate",
+    ""
+  ],
+  "04": [
+    "Galaxy data",
+    "table-wrap",
+    "numbers"
+  ],
+  "05": [
+    "Worked example",
+    "flow",
+    ""
+  ],
+  "06": [
+    "Worked example",
+    "table-wrap",
+    ""
+  ],
+  "07": [
+    "Worked example",
+    "split-plate",
+    ""
+  ],
+  "08": [
+    "Worked example",
+    "table-wrap",
+    ""
+  ],
+  "09": [
+    "PBMC3k data",
+    "codes",
+    ""
+  ],
+  "10": [
+    "PBMC3k data",
+    "codes",
+    ""
+  ],
+  "11": [
+    "Code comparison",
+    "codes",
+    ""
+  ],
+  "12": [
+    "Code comparison",
+    "codes",
+    ""
+  ],
+  "13": [
+    "Code comparison",
+    "codes",
+    ""
+  ],
+  "14": [
+    "Galaxy data",
+    "plate-image",
+    ""
+  ],
+  "15": [
+    "Worked example",
+    "flow",
+    ""
+  ],
+  "16": [
+    "Prompt to adapt",
+    "prompt",
+    ""
+  ],
+  "17": [
+    "Galaxy data",
+    "table-wrap",
+    "numbers"
+  ],
+  "18": [
+    "Worked example",
+    "table-wrap",
+    ""
+  ],
+  "19": [
+    "Schematic",
+    "plate-image",
+    ""
+  ],
+  "20": [
+    "Interactive",
+    "slider-plate",
+    ""
+  ],
+  "21": [
+    "Galaxy data · interactive",
+    "pca-views",
+    ""
+  ],
+  "22": [
+    "Worked example",
+    "table-wrap",
+    "numbers"
+  ],
+  "23": [
+    "Galaxy tutorial",
+    "flow",
+    ""
+  ],
+  "24": [
+    "Galaxy data",
+    "big-values",
+    ""
+  ],
+  "25": [
+    "Worked example",
+    "table-wrap",
+    "numbers"
+  ],
+  "26": [
+    "Schematic",
+    "table-wrap",
+    ""
+  ],
+  "27": [
+    "PBMC3k data",
+    "table-wrap",
+    "heat"
+  ],
+  "28": [
+    "Interactive",
+    "slider-plate",
+    ""
+  ],
+  "29": [
+    "Worked example",
+    "flow",
+    ""
+  ],
+  "30": [
+    "PBMC3k data · interactive",
+    "pca-views",
+    ""
+  ],
+  "31": [
+    "PBMC3k data",
+    "table-wrap",
+    "markers"
+  ],
+  "32": [
+    "Worked example",
+    "table-wrap",
+    "numbers"
+  ],
+  "33": [
+    "Tutorial entry points",
+    "codes",
+    ""
+  ],
+  "34": [
+    "10x multiome data",
+    "table-wrap",
+    "numbers"
+  ],
+  "35": [
+    "Schematic",
+    "plate-image",
+    ""
+  ],
+  "36": [
+    "Signac tutorial",
+    "table-wrap",
+    ""
+  ],
+  "37": [
+    "Interactive",
+    "slider-plate",
+    ""
+  ],
+  "38": [
+    "Schematic",
+    "plate-image",
+    ""
+  ],
+  "39": [
+    "Worked example",
+    "table-wrap",
+    "numbers"
+  ],
+  "40": [
+    "Signac tutorial",
+    "flow",
+    ""
+  ],
+  "41": [
+    "Reference records",
+    "flow",
+    ""
+  ],
+  "42": [
+    "Schematic",
+    "hit",
+    ""
+  ],
+  "43": [
+    "Worked example",
+    "table-wrap",
+    ""
+  ],
+  "44": [
+    "Schematic",
+    "plate-image",
+    ""
+  ],
+  "45": [
+    "RCSB PDB data",
+    "plate-image",
+    ""
+  ],
+  "46": [
+    "Schematic",
+    "image-plate",
+    ""
+  ],
+  "47": [
+    "Debugging exercise",
+    "table-wrap",
+    ""
+  ],
+  "48": [
+    "Worked example",
+    "table-wrap",
+    ""
+  ],
+  "49": [
+    "Galaxy data",
+    "big-values",
+    ""
+  ],
+  "50": [
+    "Course synthesis",
+    "table-wrap",
+    ""
+  ]
+}

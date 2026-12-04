@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bioinformatics at the Bench</title><meta name="description" content="A visual textbook for biologists, from Linux and Conda to RNA sequencing, single-cell multiomics and reproducible analysis in R and Python.">
+<style>
+/* Shared desktop and print typography. */
+:root {
+  color-scheme: light;
+  --font: Arial, sans-serif;
+  --paper: #fff;
+  --ink: #192630;
+  --text: #293742;
+  --muted: #52616b;
+  --accent: #165a64;
+  --secondary: #964828;
+  --line: #d5dce0;
+  --control: #acb9c1;
+  --header-height: 68px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font);
+}
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea, summary, output {
+  font: inherit;
+  color: inherit;
+}
+button, summary, input[type="range"] { cursor: pointer; }
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+a:hover { text-decoration: underline; }
+:where(a, button, summary, input, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button { background: var(--paper); }
+[hidden], .only-js { display: none !important; }
+.js .only-js { display: revert !important; }
+.skip {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 20;
+  padding: .5rem 1rem;
+  background: var(--paper);
+}
+.skip:focus { top: .75rem; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Book tools and permanent contents column. */
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner {
+  max-width: 1540px;
+  min-height: var(--header-height);
+  margin: auto;
+  padding: 0 clamp(28px, 3.5vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.book-mark {
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+.book-mark i {
+  width: 3px;
+  height: 12px;
+  background: var(--accent);
+  transform: skew(-17deg);
+}
+.book-mark i:nth-child(2) { height: 19px; }
+.book-mark i:nth-child(3) { height: 15px; }
+.mast-nav { display: flex; align-items: center; gap: 24px; }
+.mast-nav button {
+  padding: 7px 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.mast-nav button:hover { color: var(--accent); text-decoration: underline; }
+.page-footer .next {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.shell {
+  max-width: 1540px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: clamp(240px, 21vw, 295px) minmax(0, 1fr);
+  align-items: start;
+}
+.outline {
+  position: sticky;
+  top: calc(var(--header-height) + 1px);
+  height: calc(100vh - var(--header-height) - 1px);
+  overflow-y: auto;
+  padding: 30px clamp(16px, 1.8vw, 28px) 25px clamp(22px, 3vw, 45px);
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) var(--paper);
+}
+.outline h2, .utility-dialog h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.search-wrap { position: relative; margin: 16px 0; }
+.search-wrap input {
+  width: 100%;
+  padding: 8px 10px 8px 32px;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: var(--paper);
+  font-size: 13px;
+}
+.search-wrap::before, .search-wrap::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.search-wrap::before {
+  top: 12px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+.search-wrap::after {
+  top: 21px;
+  left: 19px;
+  width: 6px;
+  height: 1.5px;
+  background: var(--muted);
+  transform: rotate(45deg);
+}
+.parts { border-top: 1px solid var(--line); }
+.part { border-bottom: 1px solid var(--line); }
+.part summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 12px;
+  align-items: baseline;
+  gap: 5px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+}
+.part summary::-webkit-details-marker, .answer summary::-webkit-details-marker { display: none; }
+.part summary::after { content: "+"; color: var(--muted); text-align: center; }
+.part[open] summary::after { content: "−"; }
+.part.active-unit summary { color: var(--accent); }
+.part .unit-num {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.part ul { list-style: none; padding: 0; margin: 0 0 10px; }
+.part li a {
+  display: flex;
+  gap: 9px;
+  padding: 5px 5px 5px 10px;
+  border-left: 2px solid transparent;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.part li a:hover { text-decoration: underline; }
+.part li a[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.part .num {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.reading, .course-notes, #no-match { color: var(--muted); font-size: 12px; }
+.reading { margin-top: 20px; }
+.track { height: 3px; margin: 8px 0; background: var(--line); }
+.track span { display: block; width: 0; height: 100%; background: var(--accent); }
+.course-notes { margin-top: 16px; }
+.course-notes summary { color: var(--accent); font-weight: 700; }
+
+/* Lesson hierarchy. */
+.reader {
+  min-width: 0;
+  padding: clamp(32px, 3.3vw, 50px) clamp(32px, 5vw, 80px) 60px;
+}
+.lesson {
+  max-width: 870px;
+  margin: 0 auto 54px;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+.lesson + .lesson { border-top: 1px solid var(--line); padding-top: 28px; }
+.js .lesson { display: none; margin-bottom: 0; }
+.js .lesson.current { display: block; padding-top: 0; border-top: 0; }
+.lesson-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow, .tiny, .fig-head, .code-label, .check h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.eyebrow, .fig-id { color: var(--accent); }
+.folio {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lesson h1 {
+  margin: 16px 0 10px;
+  color: var(--ink);
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 1.11;
+  font-weight: 700;
+  letter-spacing: -.034em;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 74ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.5;
+}
+.content { max-width: 80ch; }
+.content h2 {
+  margin: 24px 0 7px;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -.019em;
+}
+.content p, .content ul, .content ol { margin: .45em 0 .75em; }
+.content ul, .content ol { padding-left: 1.45em; }
+.content li { margin: .2em 0; padding-left: .18em; }
+.content li::marker { color: var(--accent); font-weight: 700; }
+.figure {
+  margin: 23px 0;
+  padding: 18px 22px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  break-inside: avoid;
+}
+.fig-head { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+.fig-head > span + span { padding-left: 9px; border-left: 1px solid var(--control); }
+.figure h3 {
+  margin: 6px 0 14px;
+  color: var(--ink);
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.25;
+  letter-spacing: -.018em;
+}
+.figure figcaption {
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.plate-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Set the original diagrams' warm paper to white for screen and print. */
+  filter: contrast(1.24);
+}
+
+/* Code, terminal and folder diagrams use the same Arial face as the lessons. */
+code, pre {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+code { color: var(--ink); font-size: .94em; font-weight: 600; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  tab-size: 4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+pre code { color: inherit; font: inherit; }
+.codebox {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.content .codebox { margin: 9px 0 12px; }
+.code-label, .tiny { display: block; color: var(--muted); }
+.code-label { margin-bottom: 6px; }
+.copy-code, .chips button, .seg button, .terminal button, .mark-read, .dialog-head button {
+  background: var(--paper);
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.copy-code { float: right; margin: -1px 0 3px 8px; padding: 1px 6px; font-size: 11px; }
+.copy-code:hover, .chips button:hover, .terminal button:hover, .mark-read:hover,
+.seg button:hover, .dialog-head button:hover { border-color: var(--accent); }
+.codes, .split-plate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+.terminal-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+}
+.terminal {
+  min-width: 0;
+  padding: 0 13px 10px;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.terminal-head {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.terminal pre { height: 77px; padding: 8px 0; overflow: auto; scrollbar-width: thin; }
+.js #terminal-form.only-js {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.terminal form label { color: var(--accent); font-weight: 700; }
+.terminal input {
+  min-width: 0;
+  width: 100%;
+  padding: 3px;
+  border: 0;
+  background: var(--paper);
+  font-size: 13px;
+}
+.terminal input::placeholder { color: var(--muted); }
+.terminal button, .chips button, .seg button {
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tree b, .tree span { position: relative; padding-right: 3px; }
+.tree span { margin-left: 5px; padding-left: 15px; }
+.tree span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: .75em;
+  border-left: 1px solid var(--control);
+  border-bottom: 1px solid var(--control);
+}
+.tree span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: .75em;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid var(--control);
+}
+.shelltree span.tree-child { margin-left: 20px; }
+.tree i { margin-left: 6px; color: var(--muted); font-size: 12px; font-style: normal; }
+.shelltree [aria-current] { color: var(--accent); font-weight: 700; text-decoration: underline; }
+.js .chips.only-js, .js .seg.only-js { display: flex !important; flex-wrap: wrap; gap: 6px; }
+.chips { margin-top: 7px; }
+.seg { margin-bottom: 10px; }
+.seg button[aria-pressed="true"], .mark-read[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  font-weight: 700;
+}
+
+/* Color on white distinguishes measurements, conditions and active controls. */
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+thead th { border-bottom-color: var(--control); color: var(--muted); font-size: 12px; }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+.numbers td, .heat td, .markers small { font-variant-numeric: tabular-nums; }
+.heat td, .heat th:not(:first-child), .markers td, .markers th:not(:first-child) { text-align: center; }
+.heat td { font-weight: 600; white-space: nowrap; }
+.heat td::before {
+  content: "";
+  display: inline-block;
+  width: .68em;
+  height: .68em;
+  margin-right: .4em;
+  border: 1px solid var(--control);
+  background: var(--intensity, white);
+  vertical-align: baseline;
+}
+.h1 { --intensity: #bad1c5; }
+.h2 { --intensity: #7aa38f; }
+.h3 { --intensity: #286c55; }
+.flow {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: 15px;
+}
+.step { position: relative; padding: 9px 0 5px; border-top: 2px solid var(--control); }
+.step b, .step span, .big-values strong, .qc-cells b, .qc-cells strong, .qc-cells span { display: block; }
+.step b { color: var(--ink); font-size: 15px; }
+.step span, .big-values span, .image-plate p { color: var(--muted); font-size: 13px; }
+.step + .step::before { content: "›"; position: absolute; left: -12px; top: 35%; color: var(--muted); }
+
+.big-values { display: flex; gap: 12px; }
+.big-values > div { flex: 1; min-width: 0; padding-left: 12px; border-left: 2px solid var(--control); }
+.big-values strong {
+  color: var(--accent);
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.prompt { margin: 0; padding: 2px 0 2px 15px; border-left: 2px solid var(--accent); font-size: 17px; }
+.slider-plate label { font-size: 14px; font-weight: 600; }
+.slider-plate input[type="range"] { width: 100%; margin: 12px 0 15px; accent-color: var(--accent); }
+.slider-plate label output { margin-left: 6px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.slider-plate > output { display: block; margin-top: 9px; color: var(--accent); font-size: 14px; font-weight: 700; }
+.qc-cells { display: flex; gap: 9px; }
+.qc-cells > div { flex: 1; padding: 6px 0; border-top: 2px solid var(--accent); text-align: center; }
+.qc-cells > div.flag { border-color: var(--secondary); }
+.qc-cells .pass span { color: var(--accent); }
+.qc-cells .flag span { color: var(--secondary); }
+.qc-cells strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.qc-cells span { font-size: 12px; font-weight: 600; }
+.w-rows > div {
+  display: grid;
+  grid-template-columns: 17px minmax(130px, auto) minmax(35px, 1fr) 39px;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0;
+}
+.w-rows > div > span, .hit-track { box-shadow: inset 0 0 0 1px var(--line); }
+.w-rows > div > span { display: block; height: 9px; }
+.w-rows i, .hit-track i { display: block; height: 100%; background: var(--accent); }
+.w-rows > div + div i, .hit-track i { background: var(--secondary); }
+.w-rows small, .w-rows output { font-size: 13px; }
+.w-rows output { font-variant-numeric: tabular-nums; }
+.mark { display: inline-block; border-radius: 50%; vertical-align: middle; }
+.markers small { display: inline-block; margin-left: 5px; font-size: 11px; vertical-align: middle; }
+.hit b { font-size: 13px; }
+.query-track, .hit-track { height: 12px; margin: 4px 0 9px; }
+.query-track { background: var(--accent); }
+.hit-track i { width: 8%; margin-left: 20%; }
+.image-plate { display: flex; align-items: center; gap: 19px; }
+.image-plate p { margin: 4px 0; }
+.area-diagram {
+  position: relative;
+  width: 168px;
+  flex: none;
+  aspect-ratio: 96 / 64;
+  outline: 1px solid var(--line);
+}
+.area-diagram span { position: absolute; border: 1.5px solid var(--accent); }
+.area-small { left: 8.33333%; top: 35.9375%; width: 20.83333%; height: 31.25%; }
+.area-large { left: 52.08333%; top: 26.5625%; width: 31.25%; height: 46.875%; }
+
+/* Questions, citations and navigation. */
+.check {
+  margin: 22px 0 15px;
+  padding: 3px 0 3px 15px;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+}
+.check h2 { margin: 0 0 5px; color: var(--accent); line-height: 1.35; }
+.check > p, .answer p { margin: 0 0 5px; font-size: 15px; }
+.answer summary {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.answer summary::after { content: " +"; }
+.answer[open] summary::after { content: " −"; }
+.answer p { padding-top: 6px; color: var(--text); }
+.sources { margin: 14px 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.sources b { margin-right: 5px; color: var(--ink); }
+.sources a { margin-right: 2px; }
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+.mark-read, .dialog-head button { padding: 6px 10px; font-size: 12px; }
+.utility-dialog {
+  width: 600px;
+  max-height: 78vh;
+  padding: 23px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--paper);
+}
+.utility-dialog::backdrop { background: rgb(255 255 255 / 84%); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.utility-dialog dl { margin: 1em 0 0; }
+.utility-dialog dt { margin-top: .75em; color: var(--ink); font-weight: 700; }
+.utility-dialog dd { margin: 0; color: var(--muted); font-size: 14px; }
+.utility-dialog dd a { white-space: nowrap; }
+
+@media screen {
+  body { min-width: 1000px; }
+}
+@page { size: A4; margin: 13mm 16mm; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { font-size: 11pt; line-height: 1.43; }
+  .mast, .outline, .page-footer, .only-js, .js .only-js, .utility-dialog,
+  .skip, .no-script, .chips, .js .chips.only-js,
+  .js .seg.only-js, .js #terminal-form.only-js { display: none !important; }
+  .shell, .reader { display: block; max-width: none; padding: 0; margin: 0; border: 0; }
+  .lesson, .js .lesson, .js .lesson.current, .lesson + .lesson {
+    display: block !important;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    break-before: page;
+    page-break-before: always;
+  }
+  .lesson:first-of-type { break-before: auto; page-break-before: auto; }
+  .lesson-meta { padding-bottom: 5px; }
+  .eyebrow, .folio, .fig-head { font-size: 8pt; }
+  .lesson h1 { margin: 10px 0 6px; font-size: 26pt; line-height: 1.1; }
+  .lead { max-width: none; font-size: 12pt; line-height: 1.42; }
+  .figure { margin: 12px 0; padding: 10px 12px 8px; }
+  .figure h3 { margin: 4px 0 7px; font-size: 14pt; }
+  .figure figcaption { margin-top: 7px; padding-top: 5px; font-size: 8.5pt; }
+  .plate-image { width: auto; max-width: 100%; max-height: 49mm; margin: auto; }
+  .content { max-width: none; }
+  .content h2 { margin: 11px 0 4px; font-size: 14pt; }
+  .content p, .content ol, .content ul { margin: 4px 0; }
+  .content li { margin: 2px 0; }
+  .codebox { padding: 6px 9px; }
+  .code-label, .tiny { font-size: 7.5pt; }
+  pre { font-size: 9pt; line-height: 1.38; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: 4px 6px; }
+  .terminal pre { height: auto; min-height: 40px; }
+  .tree { font-size: 9pt; }
+  .prompt { font-size: 11.5pt; }
+  .big-values strong { font-size: 22pt; }
+  .big-values span, .step span { font-size: 9pt; }
+  .area-diagram { width: 101px; }
+  .check { margin: 11px 0 6px; padding: 4px 10px; }
+  .check h2 { font-size: 8pt; }
+  .check > p, .answer p { margin: 0; font-size: 9.5pt; }
+  .answer summary { display: none; }
+  .answer::details-content { content-visibility: visible !important; display: block !important; }
+  .answer p { display: block !important; padding: 3px 0 0; }
+  .answer p::before { content: "Answer. "; font-weight: 700; }
+  .sources { margin: 8px 0; font-size: 8.2pt; }
+}
+</style></head>
+<body><a class="skip" href="#reader">Skip to lesson</a>
+<header class="mast"><div class="mast-inner"><a class="brand" href="#lesson-01"><span class="book-mark" aria-hidden="true"><i></i><i></i><i></i></span>Bioinformatics at the Bench</a><nav class="mast-nav" aria-label="Book tools"><button type="button" class="only-js" data-glossary>Glossary</button><button type="button" id="print" class="only-js">Print book</button></nav></div></header>
+<div class="shell"><aside class="outline" id="outline" aria-label="Book contents"><h2>Contents</h2><div class="search-wrap only-js"><input id="search" type="search" placeholder="Find a lesson…" aria-label="Search lesson text"></div><span class="visually-hidden" id="search-count" role="status"></span>
+<nav class="parts" aria-label="Lessons by part">__BOOK_CONTENTS__</nav><p id="no-match" hidden>No matching lessons. Try “counts” or “barcode”.</p>
+<div class="reading only-js"><div class="track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-text" aria-live="polite"></span></div><details class="course-notes"><summary>About the course sources</summary><p>The shell and programming lessons follow the Carpentries. The bulk, single-cell and paired-assay units are reading companions to Galaxy, Seurat, Scanpy and Signac. Each lesson names its source.</p><p>The fruit-fly counts shown in the lessons come from Batut and colleagues, GTN training data v4. We joined the seven feature tables by ID and derived a sample summary. <a href="https://zenodo.org/records/6457007" target="_blank" rel="noopener noreferrer">Batut and colleagues · Galaxy training data, v4</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p><p>Blood-cell counts come from 10x PBMC3k as displayed by the Satija Lab. The myoglobin illustration uses deposited 1MBN coordinates. Worked examples and schematic diagrams are labeled in their captions.</p></details>
+</aside><main class="reader" id="reader"><noscript><p class="no-script">All 50 lessons appear in order. Use the contents to jump to a lesson or use your browser’s Print command.</p></noscript>
+__BOOK_LESSONS__
+</main></div>
+<dialog class="utility-dialog" id="glossary" aria-labelledby="glossary-title"><div class="dialog-head"><h2 id="glossary-title">Glossary</h2><button id="close-glossary" type="button">Close</button></div><dl><dt>Accession</dt><dd>A database identifier for a record such as a study sample or a protein. <a href="#lesson-04">Page 4</a></dd>
+<dt>Adjusted p-value</dt><dd>A test result corrected for multiple comparisons. Interpret it with the effect size and study design. <a href="#lesson-22">Page 22</a></dd>
+<dt>Alignment</dt><dd>A proposed correspondence between sequence positions or between a read and a reference. <a href="#lesson-19">Page 19</a></dd>
+<dt>ATAC-seq</dt><dd>An assay that measures DNA accessibility using a transposase. <a href="#lesson-35">Page 35</a></dd>
+<dt>Barcode</dt><dd>A sequence label used to associate observations with a droplet, sample or other measured unit. <a href="#lesson-26">Page 26</a></dd>
+<dt>Biological replicate</dt><dd>An independent biological unit contributing evidence about variation among units. <a href="#lesson-17">Page 17</a></dd>
+<dt>Cell type</dt><dd>A biological identity inferred from markers, tissue context and other evidence. <a href="#lesson-31">Page 31</a></dd>
+<dt>Conda environment</dt><dd>A named collection of software and compatible dependencies. <a href="#lesson-07">Page 7</a></dd>
+<dt>Contrast</dt><dd>A specified comparison between model estimates, with a defined direction. <a href="#lesson-22">Page 22</a></dd>
+<dt>Counts per million (CPM)</dt><dd>A feature’s count divided by its sample’s total count, multiplied by one million. <a href="#lesson-13">Page 13</a></dd>
+<dt>Data frame</dt><dd>A table with named columns that can hold different types of values. <a href="#lesson-11">Page 11</a></dd>
+<dt>False discovery rate</dt><dd>The expected proportion of false discoveries among reported discoveries under the statistical procedure’s assumptions. <a href="#lesson-22">Page 22</a></dd>
+<dt>FASTQ</dt><dd>A text format storing each read’s sequence and its base-call quality values. <a href="#lesson-18">Page 18</a></dd>
+<dt>Gene set</dt><dd>A named collection of genes sharing an annotation, pathway or other criterion. <a href="#lesson-25">Page 25</a></dd>
+<dt>Genome assembly</dt><dd>A particular version of an organism’s reference genome sequence and coordinate system. <a href="#lesson-19">Page 19</a></dd>
+<dt>Library</dt><dd>Prepared material sequenced as part of an experiment. <a href="#lesson-17">Page 17</a></dd>
+<dt>Log2 fold change</dt><dd>The base-two logarithm of a ratio. A value of +1 means a twofold increase. <a href="#lesson-22">Page 22</a></dd>
+<dt>Metadata</dt><dd>Information that describes observations, such as a sample’s donor, condition or sequencing layout. <a href="#lesson-04">Page 4</a></dd>
+<dt>Modality</dt><dd>One type of measurement, such as gene expression, protein tags or accessible chromatin. <a href="#lesson-34">Page 34</a></dd>
+<dt>Peak</dt><dd>A genomic interval showing enriched signal in an accessibility assay. <a href="#lesson-35">Page 35</a></dd>
+<dt>Principal component</dt><dd>A direction that summarizes variation across the measured features. <a href="#lesson-21">Page 21</a></dd>
+<dt>Pseudobulk</dt><dd>A profile made by summing raw counts within a biological sample and a cell group. <a href="#lesson-32">Page 32</a></dd>
+<dt>Shell</dt><dd>A program that interprets typed commands. <a href="#lesson-01">Page 1</a></dd>
+<dt>Sparse matrix</dt><dd>A matrix representation that stores nonzero entries and their locations efficiently. <a href="#lesson-27">Page 27</a></dd>
+<dt>Transcription start site (TSS)</dt><dd>The genomic position where transcription starts for a transcript. <a href="#lesson-35">Page 35</a></dd>
+<dt>UMAP</dt><dd>A method for displaying high-dimensional neighborhoods in fewer dimensions. <a href="#lesson-30">Page 30</a></dd>
+<dt>Unique molecular identifier (UMI)</dt><dd>A short sequence tag used to identify distinct captured molecules after amplification. <a href="#lesson-26">Page 26</a></dd>
+<dt>Weighted nearest neighbors (WNN)</dt><dd>A method for combining assay-specific neighborhoods using weights learned for individual cells. <a href="#lesson-37">Page 37</a></dd>
+</dl></dialog>
+<script>(() => {
+  "use strict";
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const one = (selector, root = document) => root.querySelector(selector);
+  const pages = all(".lesson");
+  const links = all(".part li a");
+  const units = all(".part");
+  const index = new Map(pages.map((page, i) => [page.id, i]));
+  const search = one("#search");
+  const storageKey = "bioinformatics-at-the-bench.v1.completed";
+  let completed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(saved)) completed = new Set(saved.filter(id => index.has(id)));
+  } catch { /* The book also works in a browser with storage disabled. */ }
+  let active;
+  function paintProgress() {
+    one("#progress-text").textContent = completed.size + " of " + pages.length + " lessons marked as read";
+    one("#progress-fill").style.width = (100 * completed.size / pages.length) + "%";
+    for (const page of pages) {
+      const button = one(".mark-read", page);
+      const done = completed.has(page.id);
+      button.textContent = done ? "Marked as read" : "Mark as read";
+      button.setAttribute("aria-pressed", String(done));
+    }
+  }
+  function showPage(focusHeading) {
+    const id = location.hash.slice(1);
+    const i = index.has(id) ? index.get(id) : 0;
+    active = pages[i];
+    pages.forEach(page => page.classList.toggle("current", page === active));
+    links.forEach((link, n) => {
+      if (n === i) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    for (const unit of units) {
+      const current = unit.contains(links[i]);
+      unit.classList.toggle("active-unit", current);
+      if (!search.value.trim()) unit.open = current;
+    }
+    document.title = one("h1", active).textContent + " · Bioinformatics at the Bench";
+    if (focusHeading) {
+      window.scrollTo(0, 0);
+      one("h1", active).focus({preventScroll: true});
+    }
+  }
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase().trim();
+    let matches = 0;
+    links.forEach((link, i) => {
+      const match = !query || pages[i].textContent.toLowerCase().includes(query);
+      link.closest("li").hidden = !match;
+      if (match) matches++;
+    });
+    for (const unit of units) {
+      unit.hidden = !one("li:not([hidden])", unit);
+      unit.open = query ? !unit.hidden : unit.classList.contains("active-unit");
+    }
+    one("#no-match").hidden = matches !== 0;
+    one("#search-count").textContent = query ? matches + " matching lessons" : "";
+  });
+  window.addEventListener("hashchange", () => showPage(true));
+  for (const page of pages) {
+    one(".mark-read", page).addEventListener("click", () => {
+      if (completed.has(page.id)) completed.delete(page.id);
+      else completed.add(page.id);
+      try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch {}
+      paintProgress();
+    });
+  }
+  one(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    one("h1", active).focus();
+  });
+  const glossary = one("#glossary");
+  one("[data-glossary]").addEventListener("click", () => glossary.showModal());
+  one("#close-glossary").addEventListener("click", () => glossary.close());
+  glossary.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+      glossary.close();
+    }
+  });
+  one("#print").addEventListener("click", () => window.print());
+  for (const button of all(".copy-code")) {
+    button.addEventListener("click", async () => {
+      const code = one("code", button.closest(".codebox"));
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = "Text selected";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 1800);
+    });
+  }
+  let closedAnswers = [];
+  let readingTitle = document.title;
+  window.addEventListener("beforeprint", () => {
+    readingTitle = document.title;
+    document.title = "Bioinformatics at the Bench";
+    closedAnswers = all(".answer:not([open])");
+    closedAnswers.forEach(details => { details.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    document.title = readingTitle;
+    closedAnswers.forEach(details => { details.open = false; });
+    closedAnswers = [];
+  });
+
+  // A read-only filesystem model runs entirely on this page.
+  const home = "/home/learner";
+  const tree = {
+  "/": [
+    "home/"
+  ],
+  "/home": [
+    "learner/"
+  ],
+  "/home/learner": [
+    "bio-course/"
+  ],
+  "/home/learner/bio-course": [
+    "data/",
+    "scripts/",
+    "results/"
+  ],
+  "/home/learner/bio-course/data": [],
+  "/home/learner/bio-course/scripts": [],
+  "/home/learner/bio-course/results": []
+};
+  let cwd = home;
+  function resolvePath(value) {
+    let path = value === "~" ? home : value.replace(/^~\//, home + "/");
+    if (!path.startsWith("/")) path = cwd + "/" + path;
+    const parts = [];
+    for (const part of path.split("/")) {
+      if (part === "..") parts.pop();
+      else if (part && part !== ".") parts.push(part);
+    }
+    return "/" + parts.join("/");
+  }
+  function markDirectory() {
+    for (const node of all("[data-path]")) {
+      if (node.dataset.path === cwd) node.setAttribute("aria-current", "location");
+      else node.removeAttribute("aria-current");
+    }
+  }
+  function runCommand(command) {
+    command = command.trim();
+    if (!command) return;
+    const [verb, ...args] = command.split(/\s+/);
+    let response;
+    const dest = resolvePath(args[0] || (verb === "cd" ? home : cwd));
+    if (args.length > 1) response = "Use one folder name at a time in this simulation.";
+    else if (verb === "pwd" && args.length === 0) response = cwd;
+    else if (verb === "ls") response = Object.hasOwn(tree, dest) ? tree[dest].join("  ") : "No such folder: " + args[0];
+    else if (verb === "cd" && Object.hasOwn(tree, dest)) { cwd = dest; response = ""; }
+    else if (verb === "cd") response = "No such folder: " + args[0];
+    else response = "Try pwd, ls, cd folder, cd .. or cd in this shell simulator.";
+    const log = one("#terminal-log");
+    log.textContent = (log.textContent + "\n$ " + command + (response ? "\n" + response : "")).split("\n").slice(-40).join("\n");
+    log.scrollTop = log.scrollHeight;
+    markDirectory();
+  }
+  one("#terminal-form")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const input = one("#command");
+    runCommand(input.value);
+    input.value = "";
+  });
+  all("[data-command]").forEach(button => button.addEventListener("click", () => runCommand(button.dataset.command)));
+
+  let depthMode = "fixed-share";
+  function showDepth() {
+    const n = Number(one("#depth-range").value);
+    const count = depthMode === "fixed-share" ? 10 * n : 10;
+    const total = 1000 * n;
+    one("#depth-mult").textContent = n + "×";
+    one("#depth-gene").textContent = String(count);
+    one("#depth-total").textContent = total.toLocaleString("en-US");
+    one("#depth-cpm").textContent = Math.round(1e6 * count / total).toLocaleString("en-US");
+  }
+  all("[data-depth]").forEach(button => button.addEventListener("click", () => {
+    depthMode = button.dataset.depth;
+    all("[data-depth]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    showDepth();
+  }));
+  one("#depth-range")?.addEventListener("input", showDepth);
+  all(".view-toggle").forEach(button => button.addEventListener("click", () => {
+    const root = button.closest(".pca-views");
+    all(".view-toggle", root).forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    all("[data-view]", root).forEach(view => { view.hidden = view.dataset.view !== button.dataset.choice; });
+  }));
+  one("#qc-range")?.addEventListener("input", event => {
+    const threshold = Number(event.target.value);
+    let passing = 0;
+    one("#qc-threshold").textContent = threshold + "%";
+    for (const cell of all("[data-mito]")) {
+      const pass = Number(cell.dataset.mito) <= threshold;
+      cell.classList.toggle("pass", pass);
+      cell.classList.toggle("flag", !pass);
+      one("span", cell).textContent = pass ? "Keep" : "Flag";
+      if (pass) passing++;
+    }
+    one("#qc-result").textContent = passing + " of 5 profiles pass this rule.";
+  });
+  one("#wnn-range")?.addEventListener("input", event => {
+    const weight = Number(event.target.value);
+    const a = (0.9 * weight + 0.2 * (100 - weight)) / 100;
+    const b = (0.2 * weight + 0.9 * (100 - weight)) / 100;
+    one("#wnn-weight").textContent = weight + "%";
+    for (const [which, score] of [["a", a], ["b", b]]) {
+      one("#score-" + which).style.width = (score * 100) + "%";
+      one("#value-" + which).textContent = score.toFixed(2);
+    }
+    one("#wnn-result").textContent = weight === 50 ? "The candidates tie." : (a > b ? "A" : "B") + " has the higher combined score.";
+  });
+  markDirectory();
+  paintProgress();
+  showPage(false);
+  document.documentElement.classList.add("js");
+})();
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+[
+  {
+    "numeral": "I",
+    "title": "Linux & Conda",
+    "lessons": [
+      "01-meet-the-linux-shell.md",
+      "02-read-a-path-and-change-folders.md",
+      "03-set-up-a-project-folder.md",
+      "04-inspect-a-table-as-plain-text.md",
+      "05-ask-a-question-with-a-pipe.md",
+      "06-install-miniforge-and-find-conda.md",
+      "07-create-an-analysis-environment.md",
+      "08-record-and-rebuild-an-environment.md"
+    ]
+  },
+  {
+    "numeral": "II",
+    "title": "R & Python",
+    "lessons": [
+      "09-write-your-first-r-expression.md",
+      "10-write-your-first-python-expression.md",
+      "11-load-the-same-table-in-both-languages.md",
+      "12-filter-samples-and-count-groups.md",
+      "13-turn-one-count-into-a-rate.md",
+      "14-plot-every-sample.md",
+      "15-read-an-error-and-repair-it.md",
+      "16-give-an-ai-coding-partner-a-small-task.md"
+    ]
+  },
+  {
+    "numeral": "III",
+    "title": "Bulk RNA-seq",
+    "lessons": [
+      "17-design-a-bulk-comparison.md",
+      "18-read-a-fastq-quality-report.md",
+      "19-assign-fragments-to-genes.md",
+      "20-compare-libraries-of-different-depths.md",
+      "21-read-a-sample-pca-plot.md",
+      "22-read-an-effect-and-its-uncertainty.md",
+      "23-run-the-galaxy-bulk-tutorial.md",
+      "24-follow-pasilla-through-the-analysis.md",
+      "25-interpret-a-gene-set-result.md"
+    ]
+  },
+  {
+    "numeral": "IV",
+    "title": "Single-cell RNA",
+    "lessons": [
+      "26-count-molecules-in-individual-cells.md",
+      "27-read-a-sparse-cell-matrix.md",
+      "28-inspect-single-cell-quality.md",
+      "29-normalize-a-cell-profile.md",
+      "30-read-a-neighborhood-map.md",
+      "31-support-a-cell-type-label.md",
+      "32-compare-donors-with-pseudobulk.md",
+      "33-navigate-the-pbmc3k-tutorials.md"
+    ]
+  },
+  {
+    "numeral": "V",
+    "title": "Single-cell multiomics",
+    "lessons": [
+      "34-pair-two-assays-from-one-nucleus.md",
+      "35-read-an-accessibility-profile.md",
+      "36-reduce-rna-and-atac-separately.md",
+      "37-combine-neighborhoods-with-weights.md",
+      "38-read-a-peak-gene-association.md",
+      "39-add-a-surface-protein-measurement.md",
+      "40-audit-a-real-multiome-figure.md"
+    ]
+  },
+  {
+    "numeral": "VI",
+    "title": "Molecular biology tools",
+    "lessons": [
+      "41-find-a-protein-sequence-and-its-record.md",
+      "42-interpret-a-blast-protein-match.md",
+      "43-read-a-multiple-sequence-alignment.md",
+      "44-inspect-a-genomic-locus-in-igv.md",
+      "45-inspect-a-protein-structure.md",
+      "46-measure-area-with-fiji.md"
+    ]
+  },
+  {
+    "numeral": "VII",
+    "title": "Reproducible analysis",
+    "lessons": [
+      "47-catch-a-silent-ai-coding-error.md",
+      "48-leave-a-reproducible-analysis-note.md",
+      "49-complete-a-bulk-rna-seq-mini-project.md",
+      "50-match-a-claim-to-its-evidence.md"
+    ]
+  }
+]
